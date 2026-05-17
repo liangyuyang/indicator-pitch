@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>秒秒测 Indicator 市场调研与打法分析 - 2026.5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   =========================================== */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    background: #0a0a0f;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+}
+
+:root {
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+.feature-list, .bullet-list {
+    gap: clamp(0.4rem, 1vh, 1rem);
+}
+
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+    html { scroll-behavior: auto; }
+}
+
+/* ===========================================
+   THEME VARIABLES
+   =========================================== */
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-card: #21262d;
+    --accent-gold: #d4a574;
+    --accent-cyan: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-orange: #f0883e;
+    --accent-red: #f85149;
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --border-color: #30363d;
+    --gradient-primary: linear-gradient(135deg, #d4a574 0%, #f0883e 100%);
+    --gradient-hero: linear-gradient(180deg, rgba(212,165,116,0.15) 0%, transparent 60%);
+}
+
+/* ===========================================
+   BASE STYLES
+   =========================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+}
+
+/* ===========================================
+   SLIDE STYLES
+   =========================================== */
+.slide {
+    background: var(--bg-primary);
+    position: relative;
+}
+
+.slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-hero);
+    pointer-events: none;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ===========================================
+   TITLE SLIDE
+   =========================================== */
+.title-slide .slide-content {
+    align-items: center;
+    text-align: center;
+}
+
+.title-slide h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: var(--title-size);
+    font-weight: 900;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.title-slide .subtitle {
+    font-size: var(--h3-size);
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+}
+
+.title-slide .meta {
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===========================================
+   CONTENT SLIDES
+   =========================================== */
+.section-label {
+    display: inline-block;
+    font-size: var(--small-size);
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--accent-gold);
+    border-radius: 2rem;
+}
+
+h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: var(--h2-size);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: var(--h3-size);
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+}
+
+p, li {
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.highlight {
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+.highlight-cyan {
+    color: var(--accent-cyan);
+    font-weight: 700;
+}
+
+.highlight-green {
+    color: var(--accent-green);
+    font-weight: 700;
+}
+
+.highlight-red {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+/* ===========================================
+   CARDS
+   =========================================== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-gold);
+}
+
+.card h4 {
+    font-size: var(--h3-size);
+    color: var(--accent-gold);
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.card .tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: rgba(212, 165, 116, 0.15);
+    color: var(--accent-gold);
+    border-radius: 4px;
+    font-size: var(--small-size);
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ===========================================
+   TABLE STYLES
+   =========================================== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.data-table th {
+    background: var(--bg-card);
+    color: var(--accent-gold);
+    font-size: var(--small-size);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.data-table td {
+    padding: 0.5rem 1rem;
+    font-size: var(--body-size);
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table tr:hover td {
+    background: rgba(212, 165, 116, 0.05);
+}
+
+/* ===========================================
+   METRIC CARDS
+   =========================================== */
+.metric-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.metric-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.metric-card .value {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 900;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.metric-card .label {
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* ===========================================
+   QUOTE
+   =========================================== */
+.quote-block {
+    border-left: 3px solid var(--accent-gold);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: var(--bg-secondary);
+    border-radius: 0 8px 8px 0;
+}
+
+.quote-block p {
+    font-size: var(--h3-size);
+    color: var(--text-primary);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.quote-block .attribution {
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    font-style: normal;
+}
+
+/* ===========================================
+   TWO COLUMN LAYOUT
+   =========================================== */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+}
+
+/* ===========================================
+   PROGRESS BAR
+   =========================================== */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-card);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+}
+
+.progress-bar .fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+/* ===========================================
+   NAVIGATION
+   =========================================== */
+.nav-dots {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 100;
+}
+
+.nav-dots a {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-color);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.nav-dots a:hover, .nav-dots a.active {
+    background: var(--accent-gold);
+    transform: scale(1.3);
+}
+
+.keyboard-hint {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    font-size: var(--small-size);
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+/* ===========================================
+   ANIMATIONS
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: reveal 0.8s ease forwards;
+}
+
+.reveal-delay-1 { animation-delay: 0.2s; }
+.reveal-delay-2 { animation-delay: 0.4s; }
+.reveal-delay-3 { animation-delay: 0.6s; }
+.reveal-delay-4 { animation-delay: 0.8s; }
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===========================================
+   DECORATIVE ELEMENTS
+   =========================================== */
+.corner-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at top right, rgba(212,165,116,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ===========================================
+   STEP LIST
+   =========================================== */
+.step-list {
+    list-style: none;
+    counter-reset: step;
+}
+
+.step-list li {
+    counter-increment: step;
+    padding: 0.75rem 0 0.75rem 3rem;
+    position: relative;
+    border-left: 2px solid var(--border-color);
+    margin-left: 1rem;
+}
+
+.step-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: -1rem;
+    top: 0.75rem;
+    width: 2rem;
+    height: 2rem;
+    background: var(--bg-card);
+    border: 2px solid var(--accent-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--small-size);
+    color: var(--accent-gold);
+    font-weight: 700;
+}
+
+.step-list li:last-child {
+    border-left-color: transparent;
+}
+
+/* ===========================================
+   BADGE
+   =========================================== */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: var(--small-size);
+    font-weight: 700;
+}
+
+.badge-red { background: rgba(248,81,73,0.15); color: var(--accent-red); }
+.badge-green { background: rgba(63,185,80,0.15); color: var(--accent-green); }
+.badge-gold { background: rgba(212,165,116,0.15); color: var(--accent-gold); }
+.badge-cyan { background: rgba(88,166,255,0.15); color: var(--accent-cyan); }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="navDots"></div>
+    <div class="keyboard-hint">← → 方向键导航</div>
+
+    <!-- ============================================
+         SLIDE 1: TITLE
+         ============================================ -->
+    <section class="slide title-slide" id="slide-1">
+        <div class="corner-decoration"></div>
+        <div class="slide-content">
+            <h1 class="reveal">秒秒测 Indicator<br>市场调研与打法分析</h1>
+            <p class="subtitle reveal reveal-delay-1">低成本温控判定标准件 — 第二增长曲线</p>
+            <div class="meta reveal reveal-delay-2">
+                2026年5月 · 投资者汇报材料
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 2: BACKGROUND
+         ============================================ -->
+    <section class="slide" id="slide-2">
+        <div class="slide-content">
+            <span class="section-label reveal">01 · 背景</span>
+            <h2 class="reveal reveal-delay-1">为什么要做 Indicator？</h2>
+            <div class="two-col">
+                <div class="reveal reveal-delay-2">
+                    <div class="quote-block">
+                        <p>秒秒测要从"卖温度记录仪"的公司，<br>升级为<span class="highlight">"卖末端温控判定标准件"</span>的公司</p>
+                    </div>
+                    <ul class="feature-list" style="margin-top: 1rem;">
+                        <li><span class="highlight">杭州启明医疗</span> 心脏瓣膜合作机会 (2024.11)</li>
+                        <li><span class="highlight">霍军</span> 烟草行业需求 (2025.12)</li>
+                        <li>ELPRO LIBERO ITS 标杆产品：<span class="highlight-cyan">$4.85/个</span>，3200个起订</li>
+                    </ul>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <div class="card">
+                        <h4>核心问题</h4>
+                        <p>只是 Indicator，没有具体的数据，客户看到了"这个产品温度失控了"，就把货物报废了，没有任何溯源——<span class="highlight">什么样的客户，会需要无溯源的 indicator？</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 3: ELPRO CASE STUDY
+         ============================================ -->
+    <section class="slide" id="slide-3">
+        <div class="slide-content">
+            <span class="section-label reveal">02 · 标杆</span>
+            <h2 class="reveal reveal-delay-1">ELPRO LIBERO ITS 深度解析</h2>
+            <div class="metric-row reveal reveal-delay-2">
+                <div class="metric-card">
+                    <div class="value">$4.85</div>
+                    <div class="label">单价 / 个</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">3,200</div>
+                    <div class="label">最低起订量</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">~¥33</div>
+                    <div class="label">折合人民币</div>
+                </div>
+            </div>
+            <div class="reveal reveal-delay-3">
+                <p>ELPRO 不是"无溯源 indicator"，而是<span class="highlight">"极低成本可视化判定 + 后台关键追溯"</span>：</p>
+                <ul class="feature-list">
+                    <li><span class="badge badge-green">前台极简</span> 绿灯 OK / 红灯 ALARM，一线人员一眼判断</li>
+                    <li><span class="badge badge-cyan">后台完整</span> 手机 App 读取、LED 闪烁传数据、PDF 归档</li>
+                    <li><span class="badge badge-gold">场景</span> DTP 药品、临床试验 kit、单品级药品配送</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 4: MARKET PROBLEM
+         ============================================ -->
+    <section class="slide" id="slide-4">
+        <div class="slide-content">
+            <span class="section-label reveal">03 · 洞察</span>
+            <h2 class="reveal reveal-delay-1">客户买的不是温度数据</h2>
+            <div class="card-grid">
+                <div class="card reveal reveal-delay-2">
+                    <h4>让患者不误用</h4>
+                    <p>患者收到药时一眼知道是否可用，后台有足够记录支撑 GxP/GCP 审计</p>
+                </div>
+                <div class="card reveal reveal-delay-3">
+                    <h4>让护士不纠结</h4>
+                    <p>不需要看复杂温度曲线，红绿灯一目了然</p>
+                </div>
+                <div class="card reveal reveal-delay-4">
+                    <h4>让物流末端不需要培训</h4>
+                    <p>越到末端，参与者越多、越分散、越难培训</p>
+                </div>
+                <div class="card reveal reveal-delay-4">
+                    <h4>让质量部门有标准触发器</h4>
+                    <p>标准化的异常触发器，隔离、通知、按 SOP 判定处置</p>
+                </div>
+            </div>
+            <div class="quote-block reveal" style="margin-top: 1.5rem;">
+                <p>indicator 不能替代 data logger。它替代的是<span class="highlight">"没有监控"或"化学变色标签"</span>，不是替代高价值链路中的完整记录仪。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 5: PRODUCT STRATEGY
+         ============================================ -->
+    <section class="slide" id="slide-5">
+        <div class="slide-content">
+            <span class="section-label reveal">04 · 产品策略</span>
+            <h2 class="reveal reveal-delay-1">三档产品线，一个价格阶梯</h2>
+            <table class="data-table reveal reveal-delay-2">
+                <thead>
+                    <tr>
+                        <th>档位</th>
+                        <th>产品</th>
+                        <th>核心能力</th>
+                        <th>目标场景</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-gold">第一档</span></td>
+                        <td><strong>Indicator Lite</strong><br><span class="text-muted">穿山甲 Tiny</span></td>
+                        <td>LCD 显示 + 超限锁存 + 最高最低 + 累计超温</td>
+                        <td>替代化学标签<br>药品 O2O 保温箱</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-cyan">第二档</span></td>
+                        <td><strong>Indicator Smart</strong><br><span class="text-muted">独角兽 Mini2</span></td>
+                        <td>BLE + 红绿灯 + 关键追溯 + 手机读取</td>
+                        <td>药品 DTP<br>临床试验 kit</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">第三档</span></td>
+                        <td><strong>Complete Logger</strong><br><span class="text-muted">独角兽 Mini2</span></td>
+                        <td>完整曲线 + PDF + 云端 + 网关</td>
+                        <td>批量药品<br>干线运输</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="quote-block reveal reveal-delay-3">
+                <p>大货用 logger，单品用 indicator；需要追责用 logger，需要末端放行用 indicator。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 6: HARDWARE CAPABILITIES
+         ============================================ -->
+    <section class="slide" id="slide-6">
+        <div class="slide-content">
+            <span class="section-label reveal">05 · 硬件能力</span>
+            <h2 class="reveal reveal-delay-1">两个底层武器，一个组合拳</h2>
+            <div class="two-col">
+                <div class="card reveal reveal-delay-2">
+                    <h4>🦖 穿山甲 Tiny</h4>
+                    <p>不带蓝牙，LCD 显示，30cm 探头</p>
+                    <div class="metric-row" style="margin-top: 1rem;">
+                        <div class="metric-card">
+                            <div class="value">¥2.2</div>
+                            <div class="label">当前成本</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="value">¥1.8</div>
+                            <div class="label">百万片目标</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem;"><span class="highlight">1年续航</span> · 可工作365天</p>
+                    <p>独特优势：<span class="highlight-cyan">30cm 探头</span> 可测箱内真实温度</p>
+                </div>
+                <div class="card reveal reveal-delay-3">
+                    <h4>🦄 独角兽 Mini2</h4>
+                    <p>BLE 温度标签，完整能力</p>
+                    <div class="metric-row" style="margin-top: 1rem;">
+                        <div class="metric-card">
+                            <div class="value">¥6.15</div>
+                            <div class="label">BOM 成本</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="value">60~120天</div>
+                            <div class="label">续航</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem;"><span class="highlight">BLE 5.0</span> · 支持手机读取</p>
+                    <p>核心能力：<span class="highlight-cyan">关键追溯</span> + 红绿状态 + 报警事件</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 7: COMPETITIVE LANDSCAPE
+         ============================================ -->
+    <section class="slide" id="slide-7">
+        <div class="slide-content">
+            <span class="section-label reveal">06 · 竞争格局</span>
+            <h2 class="reveal reveal-delay-1">竞争对手横评</h2>
+            <table class="data-table reveal reveal-delay-2">
+                <thead>
+                    <tr>
+                        <th>类型</th>
+                        <th>代表厂商</th>
+                        <th>价格/个</th>
+                        <th>能力</th>
+                        <th>弱点</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-red">化学标签</span></td>
+                        <td>WarmMark, ColdMark<br>Timestrip</td>
+                        <td>$0.05 – $4.75</td>
+                        <td>极简、一次性</td>
+                        <td>无数据、不可读<br>只能贴外面</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-gold">高端电子</span></td>
+                        <td>ELPRO LIBERO ITS</td>
+                        <td>$4.85</td>
+                        <td>LED + App + PDF<br>NIST 校准</td>
+                        <td>价格高<br>3200个起订</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-cyan">中国电子</span></td>
+                        <td>国内电子厂商</td>
+                        <td>$1.65 – $4.00</td>
+                        <td>LED + IP68<br>序列号</td>
+                        <td>无 BLE<br>无云平台</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">秒秒测</span></td>
+                        <td>Tiny + Mini2</td>
+                        <td>$0.30 – $3.50</td>
+                        <td>BLE + 关键追溯<br>手机 + 云端</td>
+                        <td>品牌认知低<br>GxP 认证中</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 8: COMPETITIVE POSITIONING
+         ============================================ -->
+    <section class="slide" id="slide-8">
+        <div class="slide-content">
+            <span class="section-label reveal">07 · 定位</span>
+            <h2 class="reveal reveal-delay-1">秒秒测的竞争位置</h2>
+            <div class="quote-block reveal reveal-delay-2">
+                <p>比化学标签更可信，比 USB logger 更简单，比 ELPRO 更便宜。</p>
+                <div class="attribution">—— 秒秒测 Indicator 核心定位</div>
+            </div>
+            <div class="metric-row reveal reveal-delay-3">
+                <div class="metric-card">
+                    <div class="value">$0.30</div>
+                    <div class="label">Tiny 出厂价</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">$2.5-3.5</div>
+                    <div class="label">Mini2 Indicator</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">$4-6</div>
+                    <div class="label">Mini2 Logger</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">$4.85</div>
+                    <div class="label">ELPRO ITS</div>
+                </div>
+            </div>
+            <p class="reveal reveal-delay-4" style="text-align: center; margin-top: 1rem;">
+                <span class="highlight-red">不要说</span> "我们比 ELPRO 便宜"<br>
+                <span class="highlight-green">要说</span> "我们提供更轻量、更低成本、更适合大规模单品级部署的智能 indicator"
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 9: MARKET SIZE
+         ============================================ -->
+    <section class="slide" id="slide-9">
+        <div class="slide-content">
+            <span class="section-label reveal">08 · 市场大盘</span>
+            <h2 class="reveal reveal-delay-1">可服务市场分析</h2>
+            <div class="metric-row reveal reveal-delay-2">
+                <div class="metric-card">
+                    <div class="value">$8-10亿</div>
+                    <div class="label">全球 TTI 市场 / 年</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">$15-20亿</div>
+                    <div class="label">相关市场 / 年</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">¥3-8亿</div>
+                    <div class="label">中国可打市场</div>
+                </div>
+                <div class="metric-card">
+                    <div class="value">¥30-80亿</div>
+                    <div class="label">全球可打市场</div>
+                </div>
+            </div>
+            <div class="card reveal reveal-delay-3" style="margin-top: 1.5rem;">
+                <h4>五个细分市场</h4>
+                <div class="grid" style="margin-top: 1rem;">
+                    <div><span class="badge badge-green">1. 药品 O2O / DTP</span> <span class="highlight">最优先</span></div>
+                    <div><span class="badge badge-cyan">2. 临床试验</span> 高端标杆</div>
+                    <div><span class="badge badge-gold">3. 疫苗/生物制剂</span> 高价值</div>
+                    <div><span class="badge badge-red">4. 食品生鲜</span> 走量</div>
+                    <div><span class="badge badge-gold">5. 海外 OEM</span> 长期</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 10: ATTACK STRATEGY
+         ============================================ -->
+    <section class="slide" id="slide-10">
+        <div class="slide-content">
+            <span class="section-label reveal">09 · 进攻策略</span>
+            <h2 class="reveal reveal-delay-1">三种进攻打法</h2>
+            <ol class="step-list reveal reveal-delay-2">
+                <li>
+                    <h3>Tiny 打低端化学标签</h3>
+                    <p>关键词：<span class="highlight">便宜、可见、有探头</span>。化学标签只能贴外面，Tiny 有 30cm 探头可测箱内真实温度。适合药品 O2O 保温箱、生鲜箱、餐饮配送箱。</p>
+                </li>
+                <li>
+                    <h3>Mini2 Smart 打 ELPRO 中低价</h3>
+                    <p>ELPRO 强在合规、品牌、GxP。秒秒测说：<span class="highlight-cyan">ELPRO 适合高端临床试验，我们适合大规模药品 O2O、DTP 和单品级配送</span>。更低成本提供红绿判断 + 关键追溯。</p>
+                </li>
+                <li>
+                    <h3>Tiny + Mini2 组合打保温箱方案</h3>
+                    <p>箱外显示：Tiny（骑手、药房、患者一眼看到）；后台追溯：Mini2（绑定订单、关键异常、生成记录）；<span class="highlight-green">高价值贴单盒，普通用箱级</span></p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 11: REVENUE MODEL
+         ============================================ -->
+    <section class="slide" id="slide-11">
+        <div class="slide-content">
+            <span class="section-label reveal">10 · 营收模型</span>
+            <h2 class="reveal reveal-delay-1">3 年收入预测（中性模型）</h2>
+            <table class="data-table reveal reveal-delay-2">
+                <thead>
+                    <tr>
+                        <th>年份</th>
+                        <th>Tiny 收入</th>
+                        <th>Mini2 Indicator</th>
+                        <th>行业方案</th>
+                        <th>合计</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-gold">2026</span></td>
+                        <td>¥200万</td>
+                        <td>¥200万</td>
+                        <td>¥100万</td>
+                        <td><span class="highlight">¥500万</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-cyan">2027</span></td>
+                        <td>¥1000万</td>
+                        <td>¥1500万</td>
+                        <td>¥500万</td>
+                        <td><span class="highlight">¥3000万</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-green">2028</span></td>
+                        <td>¥3000万</td>
+                        <td>¥4000万</td>
+                        <td>¥1000万</td>
+                        <td><span class="highlight">¥8000万</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="reveal reveal-delay-3" style="margin-top: 1.5rem;">
+                <p><span class="highlight-red">保守</span>：2026-2028 累计 ¥2000万 · <span class="highlight">中性</span>：累计 ¥1.15亿 · <span class="highlight-green">进攻</span>：累计 ¥2亿+</p>
+                <p style="margin-top: 0.5rem;"><span class="highlight-cyan">关键假设</span>：2026 做出产品、跑通 SOP、拿 1-2 个标杆客户；2027-2028 放量</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 12: GROSS MARGIN
+         ============================================ -->
+    <section class="slide" id="slide-12">
+        <div class="slide-content">
+            <span class="section-label reveal">11 · 毛利判断</span>
+            <h2 class="reveal reveal-delay-1">毛利结构与价格阶梯</h2>
+            <div class="card-grid">
+                <div class="card reveal reveal-delay-2">
+                    <h4>Tiny · 流量入口</h4>
+                    <p>出厂价 ¥4.5，<span class="highlight-red">低毛利</span></p>
+                    <p>定位：低端防守，拉新客户</p>
+                    <div class="progress-bar" style="margin-top: 0.5rem;">
+                        <div class="fill" style="width: 20%;"></div>
+                    </div>
+                    <p class="text-muted" style="font-size: var(--small-size); margin-top: 0.25rem;">即使卖 1000万片，按 ¥4.5 也就 4500万收入</p>
+                </div>
+                <div class="card reveal reveal-delay-3">
+                    <h4>Mini2 Indicator · 利润中心</h4>
+                    <p>出厂价 $2.5-3.5，<span class="highlight-green">高毛利</span></p>
+                    <p>定位：真正让收入变厚的产品</p>
+                    <div class="progress-bar" style="margin-top: 0.5rem;">
+                        <div class="fill" style="width: 70%;"></div>
+                    </div>
+                    <p class="text-muted" style="font-size: var(--small-size); margin-top: 0.25rem;">关键证据版：SN + 报警 + PDF + 云端</p>
+                </div>
+            </div>
+            <div class="quote-block reveal reveal-delay-4" style="margin-top: 1.5rem;">
+                <p>Tiny 是流量入口和低端防守，Mini2 Indicator 才是利润中心。<br>不要让销售为了容易成交，全部卖 Tiny，最后把公司拖入 5 元硬件的苦生意。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 13: FIRST CUSTOMERS
+         ============================================ -->
+    <section class="slide" id="slide-13">
+        <div class="slide-content">
+            <span class="section-label reveal">12 · 首推客户</span>
+            <h2 class="reveal reveal-delay-1">为什么先打药品 O2O？</h2>
+            <div class="two-col">
+                <div class="reveal reveal-delay-2">
+                    <div class="card">
+                        <h4>🚀 市场正在快速增长</h4>
+                        <p>中国 O2O 药品销售同比增长 <span class="highlight">35.2%</span>，平台和即时零售巨头持续进入医疗配送场景</p>
+                        <p style="margin-top: 0.5rem;">"药品到家"会从偶发服务变成<span class="highlight-cyan">高频服务</span>，而高频服务最需要低成本、标准化、可培训的末端温控判定</p>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <ul class="step-list">
+                        <li><strong>先做药品 O2O</strong>，不要先做临床试验（客户慢、认证重、品牌要求高）</li>
+                        <li><strong>先做两个温区</strong>：2～8°C（冷藏药品）和 No-Freeze（不能冻的药品和生物制剂）</li>
+                        <li><strong>用保温箱方案商和药品 O2O 平台做放量入口</strong>，绑定保温箱、药房、平台、DTP 物流</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 14: STRATEGIC VALUE
+         ============================================ -->
+    <section class="slide" id="slide-14">
+        <div class="slide-content">
+            <span class="section-label reveal">13 · 战略价值</span>
+            <h2 class="reveal reveal-delay-1">Indicator 的三大战略价值</h2>
+            <div class="card-grid">
+                <div class="card reveal reveal-delay-2">
+                    <h4>🎯 从记录仪到标准件</h4>
+                    <p>把秒秒测从"记录仪公司"，推进到<span class="highlight">"末端温控判定标准件"公司</span></p>
+                    <div class="tags" style="margin-top: 1rem;">
+                        <span class="tag">品牌升级</span>
+                        <span class="tag">品类扩展</span>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-3">
+                    <h4>🔄 从项目制到耗材复购</h4>
+                    <p>把 ToB 从<span class="highlight-cyan">项目制收入</span>，部分变成<span class="highlight-cyan">耗材复购收入</span></p>
+                    <div class="tags" style="margin-top: 1rem;">
+                        <span class="tag">经常性收入</span>
+                        <span class="tag">客户粘性</span>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-4">
+                    <h4>📈 价格阶梯护城河</h4>
+                    <p>用 Tiny 的<span class="highlight-green">极低成本</span>和 Mini2 的<span class="highlight-green">BLE 能力</span>，形成别人不容易同时具备的价格阶梯</p>
+                    <div class="tags" style="margin-top: 1rem;">
+                        <span class="tag">成本优势</span>
+                        <span class="tag">技术壁垒</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 15: FINAL RECOMMENDATIONS
+         ============================================ -->
+    <section class="slide" id="slide-15">
+        <div class="slide-content">
+            <span class="section-label reveal">14 · 执行建议</span>
+            <h2 class="reveal reveal-delay-1">2026 优先做的三件事</h2>
+            <ol class="step-list reveal reveal-delay-2">
+                <li>
+                    <h3>给 Tiny 增加 indicator 逻辑</h3>
+                    <p>不要只显示温度。一定要做<span class="highlight">超限锁存、最高最低、累计超温时长、冻结报警</span>。这些功能如果能用极低成本实现，Tiny 的价值会翻倍</p>
+                </li>
+                <li>
+                    <h3>把 Mini2 做 indicator 固件版本</h3>
+                    <p>不一定需要新结构。先用现有硬件做：<span class="highlight-cyan">手机读取摘要、红绿状态、报警事件、最高最低、累计超温、PDF/云端记录</span>。先验证客户愿不愿意为"关键追溯"付钱</p>
+                </li>
+                <li>
+                    <h3>做行业 SOP 包装</h3>
+                    <p>医药客户买的不是硬件，而是<span class="highlight-green">"收到货以后怎么判定"</span>。输出几套 SOP 模板，这个比硬件本身更能打动客户</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SLIDE 16: CLOSING
+         ============================================ -->
+    <section class="slide title-slide" id="slide-16">
+        <div class="corner-decoration"></div>
+        <div class="slide-content">
+            <h1 class="reveal">秒秒测要做<br>药品和生鲜末端配送的<br>低成本温控判定标准件</h1>
+            <p class="subtitle reveal reveal-delay-1" style="margin-top: 2rem;">Tiny 解决一线可见 · Mini2 解决关键追溯<br>Logger 解决完整审计 · 云端和 SOP 解决客户责任闭环</p>
+            <div class="meta reveal reveal-delay-2">
+                如果执行得一般：每年几千万收入的新产品线<br>
+                如果执行得好：<span class="highlight">1亿元级别收入的第二增长曲线</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ============================================ -->
+    <script>
+        // === NAVIGATION ===
+        const slides = document.querySelectorAll('.slide');
+        const navDots = document.getElementById('navDots');
+        let currentSlide = 0;
+
+        // Create nav dots
+        slides.forEach((_, i) => {
+            const dot = document.createElement('a');
+            dot.href = `#slide-${i + 1}`;
+            dot.addEventListener('click', (e) => {
+                e.preventDefault();
+                scrollToSlide(i);
+            });
+            navDots.appendChild(dot);
+        });
+
+        function scrollToSlide(index) {
+            currentSlide = index;
+            slides[index].scrollIntoView({ behavior: 'smooth' });
+            updateNav();
+        }
+
+        function updateNav() {
+            const dots = navDots.querySelectorAll('a');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Intersection Observer for active slide detection
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    currentSlide = index;
+                    updateNav();
+                    // Trigger animations
+                    entry.target.querySelectorAll('.reveal').forEach(el => {
+                        el.style.animationPlayState = 'running';
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => observer.observe(slide));
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (currentSlide < slides.length - 1) scrollToSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentSlide > 0) scrollToSlide(currentSlide - 1);
+            }
+        });
+
+        // Touch/swipe support
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+        document.addEventListener('touchend', (e) => {
+            const diff = touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && currentSlide < slides.length - 1) scrollToSlide(currentSlide + 1);
+                else if (diff < 0 && currentSlide > 0) scrollToSlide(currentSlide - 1);
+            }
+        });
+
+        // Mouse wheel
+        let wheelTimeout;
+        document.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                if (e.deltaY > 0 && currentSlide < slides.length - 1) scrollToSlide(currentSlide + 1);
+                else if (e.deltaY < 0 && currentSlide > 0) scrollToSlide(currentSlide - 1);
+            }, 50);
+        }, { passive: false });
+    </script>
+</body>
+</html>
